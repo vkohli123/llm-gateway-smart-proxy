@@ -1,0 +1,33 @@
+services:
+  gateway:
+    build: ./backend
+    container_name: llm-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      PROVIDER_ORDER: "mock,groq,openai,anthropic"
+      GATEWAY_API_KEYS: "dev-key"
+      SQLITE_PATH: "/data/gateway.db"
+      ENABLE_SEMANTIC_CACHE: "true"
+      SEMANTIC_CACHE_THRESHOLD: "0.88"
+      TOKENS_PER_MINUTE_PER_KEY: "80000"
+      TOKENS_PER_DAY_PER_KEY: "1000000"
+      DOLLARS_PER_DAY_PER_KEY: "10"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+    volumes:
+      - gateway-data:/data
+
+  dashboard:
+    build: ./dashboard
+    container_name: llm-gateway-dashboard
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_GATEWAY_URL: "http://localhost:8000"
+    depends_on:
+      - gateway
+
+volumes:
+  gateway-data:
