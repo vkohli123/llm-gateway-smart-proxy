@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant G as Gateway
+    participant P1 as mock-unreliable
+    participant P2 as mock-backup
+    participant DB as Telemetry Store
+
+    G->>P1: chat_completion()
+    P1-->>G: 503 retryable ProviderError
+    G->>P2: chat_completion()
+    P2-->>G: success
+    G->>DB: log provider=mock-backup

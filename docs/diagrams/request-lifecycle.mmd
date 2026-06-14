@@ -1,0 +1,26 @@
+sequenceDiagram
+    participant C as Client
+    participant G as Gateway
+    participant B as Budget Limiter
+    participant S as Semantic Cache
+    participant R as Provider Router
+    participant P as Provider
+    participant DB as SQLite Store
+
+    C->>G: POST /v1/chat/completions
+    G->>B: Reserve estimated tokens
+    B-->>G: Allowed
+    G->>S: Lookup canonical prompt
+    alt Cache hit
+        S-->>G: Cached response + score
+        G->>DB: Log HIT
+        G-->>C: Response + cache headers
+    else Cache miss
+        G->>R: Route to provider chain
+        R->>P: Provider request
+        P-->>R: Completion + usage
+        R-->>G: Provider result
+        G->>S: Store embedding + response
+        G->>DB: Log MISS
+        G-->>C: Response + provider/cost headers
+    end

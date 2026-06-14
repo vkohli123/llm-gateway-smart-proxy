@@ -1,0 +1,46 @@
+<svg width="1200" height="520" viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LLM Gateway request lifecycle">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .lane { stroke: #d0d7de; stroke-width: 2; stroke-dasharray: 5 5; }
+      .head { fill: #0969da; rx: 10; }
+      .text { fill: #24292f; font: 600 14px Arial, sans-serif; }
+      .htext { fill: #fff; font: 700 14px Arial, sans-serif; }
+      .arrow { stroke: #57606a; stroke-width: 2.5; fill: none; marker-end: url(#arrowhead); }
+      .hit { stroke: #1a7f37; stroke-width: 3; fill: none; marker-end: url(#arrowhead-green); }
+      .miss { stroke: #bc4c00; stroke-width: 3; fill: none; marker-end: url(#arrowhead-orange); }
+      .note { fill: #f6f8fa; stroke: #d0d7de; rx: 12; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8 z" fill="#57606a"/></marker>
+    <marker id="arrowhead-green" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8 z" fill="#1a7f37"/></marker>
+    <marker id="arrowhead-orange" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8 z" fill="#bc4c00"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="520"/>
+  <text x="40" y="42" style="font:700 26px Arial,sans-serif;fill:#24292f">Request Lifecycle</text>
+
+  <g transform="translate(40,75)">
+    <rect class="head" x="0" y="0" width="130" height="42"/><text class="htext" x="40" y="27">Client</text>
+    <rect class="head" x="175" y="0" width="130" height="42"/><text class="htext" x="215" y="27">Gateway</text>
+    <rect class="head" x="350" y="0" width="130" height="42"/><text class="htext" x="382" y="27">Budget</text>
+    <rect class="head" x="525" y="0" width="130" height="42"/><text class="htext" x="557" y="27">Cache</text>
+    <rect class="head" x="700" y="0" width="130" height="42"/><text class="htext" x="725" y="27">Router</text>
+    <rect class="head" x="875" y="0" width="130" height="42"/><text class="htext" x="905" y="27">Provider</text>
+    <rect class="head" x="1050" y="0" width="130" height="42"/><text class="htext" x="1084" y="27">Store</text>
+
+    <line class="lane" x1="65" y1="42" x2="65" y2="400"/>
+    <line class="lane" x1="240" y1="42" x2="240" y2="400"/>
+    <line class="lane" x1="415" y1="42" x2="415" y2="400"/>
+    <line class="lane" x1="590" y1="42" x2="590" y2="400"/>
+    <line class="lane" x1="765" y1="42" x2="765" y2="400"/>
+    <line class="lane" x1="940" y1="42" x2="940" y2="400"/>
+    <line class="lane" x1="1115" y1="42" x2="1115" y2="400"/>
+
+    <path class="arrow" d="M65 82 L240 82"/><text class="text" x="90" y="72">POST chat completion</text>
+    <path class="arrow" d="M240 125 L415 125"/><text class="text" x="275" y="115">reserve tokens</text>
+    <path class="arrow" d="M415 168 L590 168"/><text class="text" x="450" y="158">lookup prompt</text>
+    <path class="hit" d="M590 212 C470 230 365 225 240 212"/><text class="text" x="395" y="250" fill="#1a7f37">HIT: return cached response</text>
+    <path class="miss" d="M590 285 L765 285"/><text class="text" x="620" y="275">MISS: route</text>
+    <path class="arrow" d="M765 328 L940 328"/><text class="text" x="795" y="318">call provider</text>
+    <path class="arrow" d="M940 370 L1115 370"/><text class="text" x="965" y="360">log telemetry</text>
+  </g>
+</svg>

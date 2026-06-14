@@ -1,0 +1,76 @@
+<svg width="1200" height="680" viewBox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LLM Gateway Smart Proxy architecture">
+  <defs>
+    <style>
+      .bg { fill: #0b1020; }
+      .box { fill: #111a33; stroke: #7aa2ff; stroke-width: 2; rx: 18; }
+      .box2 { fill: #10261e; stroke: #67d391; stroke-width: 2; rx: 18; }
+      .box3 { fill: #2b1d0f; stroke: #f6ad55; stroke-width: 2; rx: 18; }
+      .box4 { fill: #261627; stroke: #d6bcfa; stroke-width: 2; rx: 18; }
+      .title { fill: #ffffff; font: 700 28px Inter, Arial, sans-serif; }
+      .text { fill: #d7defa; font: 600 18px Inter, Arial, sans-serif; }
+      .small { fill: #aebbf0; font: 500 14px Inter, Arial, sans-serif; }
+      .arrow { stroke: #c7d2fe; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+      .hit { stroke: #67d391; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+      .miss { stroke: #f6ad55; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+      .label { fill: #ffffff; font: 700 13px Inter, Arial, sans-serif; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 z" fill="#c7d2fe"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="680"/>
+  <text class="title" x="44" y="56">LLM Gateway / Smart Proxy Architecture</text>
+  <text class="small" x="44" y="84">OpenAI-compatible gateway with semantic caching, provider failover, budgets, cost telemetry, and dashboard observability.</text>
+
+  <rect class="box" x="44" y="145" width="180" height="86" rx="18"/>
+  <text class="text" x="82" y="181">Client / SDK</text>
+  <text class="small" x="74" y="207">curl · app · SDK</text>
+
+  <rect class="box" x="290" y="126" width="230" height="124" rx="18"/>
+  <text class="text" x="330" y="164">FastAPI Gateway</text>
+  <text class="small" x="326" y="191">/v1/chat/completions</text>
+  <text class="small" x="326" y="214">OpenAI-style contract</text>
+
+  <rect class="box2" x="594" y="80" width="230" height="92" rx="18"/>
+  <text class="text" x="625" y="118">Auth + Budgets</text>
+  <text class="small" x="624" y="145">key hash · TPM · TPD · $/day</text>
+
+  <rect class="box2" x="594" y="215" width="230" height="112" rx="18"/>
+  <text class="text" x="626" y="254">Semantic Cache</text>
+  <text class="small" x="626" y="280">embedding + cosine similarity</text>
+  <text class="small" x="626" y="303">threshold-controlled hits</text>
+
+  <rect class="box3" x="594" y="385" width="230" height="104" rx="18"/>
+  <text class="text" x="636" y="426">Provider Router</text>
+  <text class="small" x="630" y="452">retry on 429 / 5xx / timeout</text>
+
+  <rect class="box3" x="908" y="310" width="230" height="72" rx="18"/>
+  <text class="text" x="952" y="350">Mock Providers</text>
+
+  <rect class="box3" x="908" y="410" width="230" height="72" rx="18"/>
+  <text class="text" x="946" y="450">Groq / OpenAI</text>
+
+  <rect class="box3" x="908" y="510" width="230" height="72" rx="18"/>
+  <text class="text" x="956" y="550">Anthropic</text>
+
+  <rect class="box4" x="290" y="390" width="230" height="104" rx="18"/>
+  <text class="text" x="348" y="430">SQLite Store</text>
+  <text class="small" x="330" y="456">semantic_cache + request_logs</text>
+
+  <rect class="box4" x="44" y="390" width="180" height="104" rx="18"/>
+  <text class="text" x="83" y="430">Dashboard</text>
+  <text class="small" x="77" y="456">p50 · p95 · cost · hits</text>
+
+  <path class="arrow" d="M224 188 C245 188 260 188 290 188"/>
+  <path class="arrow" d="M520 170 C548 150 560 133 594 126"/>
+  <path class="arrow" d="M709 172 L709 215"/>
+  <path class="hit" d="M594 270 C508 300 470 266 423 250"/>
+  <text class="label" x="485" y="294">cache HIT</text>
+  <path class="miss" d="M709 327 L709 385"/>
+  <text class="label" x="722" y="358">MISS</text>
+  <path class="arrow" d="M824 438 C860 438 872 346 908 346"/>
+  <path class="arrow" d="M824 438 C860 438 872 446 908 446"/>
+  <path class="arrow" d="M824 438 C860 438 872 546 908 546"/>
+  <path class="arrow" d="M594 438 C558 438 548 442 520 442"/>
+  <path class="arrow" d="M290 442 C260 442 246 442 224 442"/>
+</svg>

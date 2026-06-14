@@ -1,0 +1,17 @@
+flowchart LR
+    A[Client / SDK] --> B[FastAPI Gateway<br>/v1/chat/completions]
+    B --> C[Gateway API Key Auth]
+    C --> D[Token + Dollar Budget Limiter]
+    D --> E[Canonical Prompt Builder]
+    E --> F{Semantic Cache}
+    F -- HIT --> G[Return cached response<br/>cache score header]
+    F -- MISS --> H[Provider Router]
+    H --> I[Mock Provider]
+    H --> J[OpenAI-Compatible<br/>OpenAI / Groq]
+    H --> K[Anthropic Adapter]
+    I --> L[(SQLite request_logs)]
+    J --> L
+    K --> L
+    H --> M[(SQLite semantic_cache)]
+    L --> N[Next.js Dashboard]
+    M --> N
